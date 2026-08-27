@@ -858,7 +858,12 @@ GRANT EXECUTE ON FUNCTION public.is_staff(uuid) TO authenticated;
 -- =========================================
 -- Migration: 20260805190211_5b61ad27-81ef-4960-9981-f95d4cc82448.sql
 -- =========================================
-REVOKE ALL ON FUNCTION public.rls_auto_enable() FROM PUBLIC, anon, authenticated;
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'rls_auto_enable') THEN
+    REVOKE ALL ON FUNCTION public.rls_auto_enable() FROM PUBLIC, anon, authenticated;
+  END IF;
+END $$;
 
 
 -- =========================================
